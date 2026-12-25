@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}RTI Sahayak - Home{% endblock %}
+
+{% block nav %}
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-50">
+<div class="flex justify-between items-center px-gutter w-full max-w-max-width mx-auto h-16">
+<div class="flex items-center gap-md transition-all duration-200 shrink-0">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed whitespace-nowrap" href="/">RTI Sahayak</a>
+</div>
+<nav class="hidden md:flex items-center gap-md h-full" id="main-nav-links">
+<a class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary pb-1 h-full flex items-center transition-all duration-200 hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-sm whitespace-nowrap" href="/" data-i18n="nav.home">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary h-full flex items-center transition-all duration-200 hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-sm whitespace-nowrap" href="/ask" data-i18n="nav.ask">Ask</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary h-full flex items-center transition-all duration-200 hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-sm whitespace-nowrap" href="/draft" data-i18n="nav.draft">Draft application</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary h-full flex items-center transition-all duration-200 hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-sm whitespace-nowrap" href="/browse" data-i18n="nav.browse">Browse the Act</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary h-full flex items-center transition-all duration-200 hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-sm whitespace-nowrap" href="/track"><span data-i18n="nav.track">Track</span></a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary h-full flex items-center transition-all duration-200 hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-sm whitespace-nowrap" href="/helper" data-i18n="nav.helper">Reply helper</a>
+{% include "partials/account_nav.html" %}
+</nav>
+<div class="hidden md:flex items-center gap-sm font-body-md text-body-md text-primary dark:text-primary-fixed relative shrink-0">
+<span class="cursor-pointer transition-all duration-200 hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-sm py-xs rounded whitespace-nowrap" id="lang-pill">English / हिंदी / मराठी</span>
+<span class="hidden absolute top-full right-0 mt-xs w-64 bg-white border border-outline-variant rounded p-sm font-caption text-caption text-on-surface-variant shadow-[0_4px_20px_rgba(18,33,46,0.08)] z-50" id="lang-note"></span>
+<span class="text-on-surface-variant font-caption text-caption px-sm py-xs whitespace-nowrap" data-i18n="nav.tagline">Grounded in RTI Act, 2005</span>
+</div>
+<button aria-label="Open menu" class="md:hidden text-primary" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<nav class="hidden flex-col md:hidden border-t border-outline-variant bg-surface dark:bg-inverse-surface" id="mobile-nav-links">
+<a class="block px-gutter py-sm text-secondary font-bold" href="/" data-i18n="nav.home">Home</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/ask" data-i18n="nav.ask">Ask</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/draft" data-i18n="nav.draft">Draft application</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/browse" data-i18n="nav.browse">Browse the Act</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/track"><span data-i18n="nav.track">Track</span></a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/helper" data-i18n="nav.helper">Reply helper</a>
+{% with mobile=true %}{% include "partials/account_nav.html" %}{% endwith %}
+</nav>
+</header>
+{% endblock %}
+
+{% block head_extra %}<link href="{{ static('css/landing.css') }}" rel="stylesheet"/>{% endblock %}
+
+{% block content %}
+<main class="lp">
+<!-- Hero -->
+<section class="lp-hero">
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="lp-wrap lp-hero-grid">
+<div>
+<span class="lp-badge"><i></i>Grounded in the RTI Act, 2005</span>
+<h1 data-i18n="home.heading">Turn your problem into a grounded RTI application</h1>
+<p class="lp-sub" data-i18n="home.subtext">Every procedural claim is grounded in the Act's text and cited by section.</p>
+<!-- Quick-start into the draft flow: typed/clicked text becomes the
+     problem_description prefill on /draft (see goToDraft() below). This is
+     not a Q&A feature - it does not answer anything itself. -->
+<div class="lp-input">
+<span aria-hidden="true" class="material-symbols-outlined" style="color:#8a9692">edit_note</span>
+<input id="ask-input" aria-label="Describe your problem" placeholder="e.g. My road repair complaint has been ignored for 3 months" data-i18n-placeholder="home.input_placeholder" type="text"/>
+<button aria-label="Voice input" aria-pressed="false" class="p-xs rounded border border-outline-variant text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center shrink-0" data-voice-status="home-voice-status" data-voice-target="#ask-input" title="Speak your problem" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="btn btn-amber" id="ask-button" type="button"><span data-i18n="home.draft_button">Draft</span><span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<p class="hidden font-caption text-caption text-on-surface-variant mt-xs" id="home-voice-status"></p>
+<div class="lp-chips">
+<button class="suggestion-chip" type="button" data-i18n="home.suggestion1">My road repair complaint has been ignored for months</button>
+<button class="suggestion-chip" type="button" data-i18n="home.suggestion2">My ration card renewal is stuck with no update</button>
+<button class="suggestion-chip" type="button" data-i18n="home.suggestion3">My pension payments have stopped without explanation</button>
+<button class="suggestion-chip" type="button" data-i18n="home.suggestion4">My complaint to the municipal office was never addressed</button>
+</div>
+<p class="lp-meta"><a href="/demo" data-i18n="home.sample_link">See a sample application</a> - a real, previously-generated draft with its actual section citations.</p>
+</div>
+{% include "partials/scene.html" %}
+</div>
+</section>
+
+<div class="lp-wrap">
+<!-- Grounding facts - each one is from the Act itself -->
+<section class="lp-stats reveal">
+<div class="lp-stat"><b>§ 6(1)</b><span>Request in writing or electronically, in English, Hindi or the official language</span></div>
+<div class="lp-stat"><b>30 days</b><span>Response deadline for a PIO under § 7(1)</span></div>
+<div class="lp-stat"><b>48 hours</b><span>When the information concerns life or liberty, § 7(1)</span></div>
+<div class="lp-stat"><b>§ 19(1)</b><span>Your right to a first appeal if there's no reply</span></div>
+</section>
+
+<!-- How it works -->
+<section class="lp-section" style="padding-top:0">
+<div class="reveal">
+<span class="lp-eyebrow">How it works</span>
+<h2 class="lp-h2">From a plain-language problem to a ready-to-file letter</h2>
+<p class="lp-lead">No legal jargon needed. Describe what went wrong - RTI Sahayak works out the record to ask for and cites the Act for every procedural step.</p>
+</div>
+<div class="lp-steps">
+<div class="lp-card reveal"><span class="num">01</span><div class="ico"><span class="material-symbols-outlined">chat</span></div><h3>Describe your problem</h3><p>In your own words - a stalled pension, an ignored complaint, a stuck ration card.</p></div>
+<div class="lp-card reveal" style="transition-delay:.08s"><span class="num">02</span><div class="ico"><span class="material-symbols-outlined">fact_check</span></div><h3 data-i18n="home.trust1">Section-level citations</h3><p>Filing manner, fee and response timeline come from the Act's text and are cited by section - never guessed.</p></div>
+<div class="lp-card reveal" style="transition-delay:.16s"><span class="num">03</span><div class="ico"><span class="material-symbols-outlined">picture_as_pdf</span></div><h3 data-i18n="home.trust3">Draft your RTI and export a ready-to-file PDF</h3><p>Review, edit and download the final letter, then track the statutory deadline.</p></div>
+</div>
+</section>
+
+<!-- Tools -->
+<section class="lp-section" style="padding-top:0">
+<div class="reveal">
+<span class="lp-eyebrow">Everything in one place</span>
+<h2 class="lp-h2">Tools for every step of your RTI</h2>
+</div>
+<div class="lp-features">
+<a class="lp-feature reveal" href="/draft"><span class="material-symbols-outlined">edit_document</span><h3>Draft an application</h3><p>Guided form, grounded letter, PDF export.</p></a>
+<a class="lp-feature reveal" href="/ask"><span class="material-symbols-outlined">forum</span><h3>Ask about the Act</h3><p>Plain-language answers with the sections they come from.</p></a>
+<a class="lp-feature reveal" href="/browse"><span class="material-symbols-outlined">menu_book</span><h3>Browse the Act</h3><p>Read the RTI Act, 2005 section by section.</p></a>
+<a class="lp-feature reveal" href="/track"><span class="material-symbols-outlined">schedule</span><h3>Track deadlines</h3><p>Know when a reply is due and generate a First Appeal draft.</p></a>
+<a class="lp-feature reveal" href="/helper"><span class="material-symbols-outlined">summarize</span><h3>Reply helper</h3><p>Paste or upload a PIO reply for a summary, flags, and next steps.</p></a>
+<a class="lp-feature reveal" href="/demo"><span class="material-symbols-outlined">description</span><h3>See a sample</h3><p>A real generated draft with its actual citations.</p></a>
+<div class="lp-feature reveal"><span class="material-symbols-outlined">block</span><h3>Honest refusals</h3><p data-i18n="home.trust2">Declines requests that aren't asking for a specific record</p></div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="lp-cta reveal">
+<h2>Your right to information, drafted in minutes.</h2>
+{# Signed-in variant is filled in by static/js/account.js #}
+<div id="cta-signed-in" hidden>
+<p id="cta-welcome"></p>
+<div class="lp-cta-row"><a class="btn btn-amber" href="/draft">Start drafting <span class="material-symbols-outlined">arrow_forward</span></a></div>
+</div>
+<div id="cta-signed-out">
+<p>Create a free account, or start drafting right away - no sign-up required.</p>
+<div class="lp-cta-row">
+<a class="btn btn-amber" href="/signup">Create free account <span class="material-symbols-outlined">arrow_forward</span></a>
+<a class="btn btn-ghost" href="/draft">Draft without an account</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline mt-auto">
+<div class="w-full py-xl px-gutter max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-base">
+<div class="flex flex-col gap-xs">
+<span class="font-label-mono text-label-mono text-on-surface-variant dark:text-on-surface-variant">RTI Sahayak</span>
+<p class="font-caption text-caption text-on-surface-variant dark:text-on-surface-variant max-w-2xl opacity-80">
+                    © {{ current_year }} RTI Sahayak. This AI assistant is an educational tool and does not constitute legal advice. All responses should be verified against the official Right to Information Act, 2005.
+                </p>
+</div>
+<div class="flex flex-wrap gap-md font-caption text-caption">
+<a class="text-on-surface-variant dark:text-on-surface-variant opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed transition-all" href="/legal">Legal Disclaimer</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed transition-all" href="/privacy">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed transition-all" href="/terms">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-primary-fixed transition-all" href="/support">Contact Support</a>
+</div>
+</div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static('js/scene.js') }}" defer></script>
+<script>
+(function () {
+  var askInput = document.getElementById('ask-input');
+  var askButton = document.getElementById('ask-button');
+
+  function goToDraft(text) {
+    var trimmed = (text || '').trim();
+    var url = '/draft';
+    if (trimmed) {
+      url += '?problem_description=' + encodeURIComponent(trimmed);
+    }
+    window.location.href = url;
+  }
+
+  askButton.addEventListener('click', function () {
+    goToDraft(askInput.value);
+  });
+  askInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      goToDraft(askInput.value);
+    }
+  });
+
+  document.querySelectorAll('.suggestion-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      goToDraft(chip.textContent);
+    });
+  });
+
+  var langPill = document.getElementById('lang-pill');
+  var langNote = document.getElementById('lang-note');
+  if (langPill && langNote) {
+    langPill.addEventListener('click', function () {
+      langNote.classList.toggle('hidden');
+    });
+  }
+
+  var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  var mobileNavLinks = document.getElementById('mobile-nav-links');
+  if (mobileMenuBtn && mobileNavLinks) {
+    mobileMenuBtn.addEventListener('click', function () {
+      mobileNavLinks.classList.toggle('hidden');
+      mobileNavLinks.classList.toggle('flex');
+    });
+  }
+})();
+</script>
+{% endblock %}

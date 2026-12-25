@@ -1,0 +1,21 @@
+{# Sign-in / account control, included at the end of every page's desktop
+   and mobile nav. `mobile` is set by the mobile-nav include. Always rendered
+   signed-out - pages are cached at the CDN for everyone - and
+   static/js/account.js swaps the .acct-slot for the account menu when the
+   visitor is signed in. #}
+{% set theme_toggle %}<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark"><span class="material-symbols-outlined icon-dark">dark_mode</span><span class="material-symbols-outlined icon-light">light_mode</span></button>{% endset %}
+{% if mobile %}
+<div class="acct-mobile">
+{{ theme_toggle }}
+<span class="acct-slot" data-variant="mobile">
+<a class="acct-ghost" href="/login?next={{ request.url.path }}">Sign in</a>
+<a class="acct-cta" href="/signup?next={{ request.url.path }}">Create account</a>
+</span>
+</div>
+{% else %}
+{{ theme_toggle }}
+<span class="acct-slot" data-variant="desktop">
+<a class="acct-link" href="/login?next={{ request.url.path }}">Sign in</a>
+<a class="acct-cta" href="/signup?next={{ request.url.path }}">Get started</a>
+</span>
+{% endif %}

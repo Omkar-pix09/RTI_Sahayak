@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in – RTI Sahayak</title>
+<style>
+:root{--ink:#0a1a3f;--saf:#f59a23;--grn:#138808;--bg:#f3f5fa;--card:#fff;--tx:#0e1a3a;--mut:#58648a;--bd:#d6dcec;--acc:#1c47c4;--err:#c0262d;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html[data-theme=dark]{--bg:#060c1d;--card:#0e1730;--tx:#e9eefc;--mut:#8f9cc2;--bd:#22305a;--acc:#7a9dff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh;overflow-x:hidden}
+.tri{position:fixed;inset:0 0 auto;height:5px;z-index:9;background:linear-gradient(90deg,var(--saf) 0 33.3%,#fff 33.3% 66.6%,var(--grn) 66.6%)}
+/* left */
+.hero{position:relative;background:radial-gradient(120% 90% at 20% 0%,#16306f 0%,var(--ink) 55%,#050e26 100%);color:#fff;padding:56px 56px 40px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero>*:not(canvas){position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:14px}
+.wheel{width:46px;height:46px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand b{font-family:var(--serif);font-size:22px;letter-spacing:.2px;display:block}
+.brand small{opacity:.7;font-size:13px}
+.pitch h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:1.12;max-width:15ch}
+.pitch p{margin-top:16px;max-width:44ch;opacity:.8;line-height:1.55}
+.doc{margin-top:30px;max-width:470px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:rgba(8,18,48,.62);backdrop-filter:blur(6px);overflow:hidden}
+.doc header{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.12);font-size:12.5px;opacity:.85}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--saf)}.dot.g{background:var(--grn)}.dot.w{background:#fff}
+.doc pre{font:13.5px/1.7 ui-monospace,Consolas,monospace;padding:16px 16px 18px;min-height:150px;white-space:pre-wrap;color:#dfe8ff}
+.cur{display:inline-block;width:8px;height:15px;background:var(--saf);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.sig{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;opacity:.8}
+.sig span{display:flex;align-items:center;gap:8px}
+.sig i{width:7px;height:7px;border-radius:50%;background:#43d17a;box-shadow:0 0 0 0 rgba(67,209,122,.6);animation:pl 2.2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px rgba(67,209,122,0)}100%{box-shadow:0 0 0 0 rgba(67,209,122,0)}}
+/* right */
+.side{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 28px;position:relative}
+.tools{position:absolute;top:22px;right:24px;display:flex;gap:8px}
+.tools button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 11px;font:600 13px var(--sans);cursor:pointer}
+.card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:34px 32px 28px;box-shadow:0 24px 60px -28px rgba(10,26,63,.45)}
+.card h2{font-family:var(--serif);font-size:28px;font-weight:600}
+.card .sub{color:var(--mut);margin:6px 0 22px;font-size:14.5px;line-height:1.5}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:4px;margin-bottom:22px}
+.tabs button{position:relative;z-index:1;background:none;border:0;padding:10px;font:600 14px var(--sans);color:var(--mut);cursor:pointer;border-radius:7px}
+.tabs button[aria-selected=true]{color:var(--tx)}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--card);border:1px solid var(--bd);border-radius:7px;box-shadow:0 2px 8px -3px rgba(10,26,63,.3);transition:transform .35s cubic-bezier(.3,1.2,.4,1)}
+.tabs[data-m=up] .pill{transform:translateX(100%)}
+.fld{position:relative;margin-bottom:14px}
+.fld input{width:100%;padding:22px 44px 8px 14px;border:1px solid var(--bd);border-radius:9px;background:transparent;color:var(--tx);font:16px var(--sans);outline:0;transition:border-color .2s,box-shadow .2s}
+.fld label{position:absolute;left:14px;top:15px;color:var(--mut);font-size:15px;pointer-events:none;transition:all .18s}
+.fld input:focus,.fld input:not(:placeholder-shown){padding-top:22px}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label{top:6px;font-size:11.5px}
+.fld input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.fld.bad input{border-color:var(--err)}
+.eye{position:absolute;right:6px;top:9px;background:none;border:0;color:var(--mut);cursor:pointer;padding:6px;font:600 12px var(--sans)}
+.up-only{display:none}.card[data-m=up] .up-only{display:block}.card[data-m=up] .in-only{display:none}
+.meter{height:5px;border-radius:5px;background:var(--bd);margin:-4px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--err);transition:width .3s,background .3s}
+.hint{font-size:12.5px;color:var(--mut);margin-bottom:12px;min-height:16px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin:4px 0 18px;color:var(--mut)}
+.row a{color:var(--acc);text-decoration:none;font-weight:600}
+.go{width:100%;border:0;border-radius:10px;padding:14px;font:700 15.5px var(--sans);color:#fff;cursor:pointer;background:linear-gradient(100deg,#1c47c4,#2b63e8 60%,#1c47c4);background-size:200% 100%;transition:background-position .5s,transform .1s;display:flex;justify-content:center;align-items:center;gap:10px}
+.go:hover{background-position:100% 0}.go:active{transform:scale(.99)}.go[disabled]{opacity:.75;cursor:wait}
+.sp{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.go[disabled] .sp{display:block}
+.msg{margin-top:14px;font-size:14px;border-radius:9px;padding:0 12px;max-height:0;overflow:hidden;transition:all .3s}
+.msg.show{max-height:140px;padding:10px 12px}
+.msg.e{background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err);border:1px solid color-mix(in srgb,var(--err) 40%,transparent)}
+.msg.o{background:color-mix(in srgb,var(--grn) 12%,transparent);color:var(--grn);border:1px solid color-mix(in srgb,var(--grn) 40%,transparent)}
+.note{max-width:430px;margin-top:18px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.5}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+@media(max-width:900px){body{grid-template-columns:1fr}.hero{padding:34px 24px 26px;min-height:0}.doc,.pitch p,.sig{display:none}.pitch h1{font-size:28px;max-width:none;margin-top:18px}.side{padding-top:28px}.tools{top:auto;position:static;margin-bottom:14px;align-self:flex-end}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+
+<section class="hero" aria-label="About RTI Sahayak">
+  <canvas id="net"></canvas>
+  <div class="brand">
+    <svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#8fb0ff" stroke-width="2" fill="none"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="7"/><g id="sp"></g></g></svg>
+    <div><b>RTI Sahayak</b><small data-i="tag">Citizen assistant for the Right to Information Act, 2005</small></div>
+  </div>
+  <div class="pitch">
+    <h1 data-i="h1">Ask your government. Get it in writing.</h1>
+    <p data-i="p">Draft RTI applications in English, Hindi or Marathi, track the 30-day reply window, and prepare your appeal in one place.</p>
+    <div class="doc" aria-hidden="true">
+      <header><span class="dot"></span><span class="dot w"></span><span class="dot g"></span>&nbsp;Draft application · Section 6(1)</header>
+      <pre id="type"></pre>
+    </div>
+  </div>
+  <div class="sig"><span><i></i>AI drafting online</span><span><i></i>Act text indexed</span><span><i></i>Your data stays on this device</span></div>
+</section>
+
+<main class="side">
+  <div class="tools"><button id="lang" type="button" aria-label="Change language">हिं</button><button id="theme" type="button" aria-label="Toggle dark mode">Dark</button></div>
+  <div class="card" id="card" data-m="in">
+    <h2 id="ttl">Welcome back</h2>
+    <p class="sub" id="sub">Sign in to continue your applications.</p>
+    <div class="tabs" id="tabs" data-m="in" role="tablist">
+      <span class="pill"></span>
+      <button type="button" role="tab" aria-selected="true" data-m="in" data-i="tin">Sign in</button>
+      <button type="button" role="tab" aria-selected="false" data-m="up" data-i="tup">Create account</button>
+    </div>
+    <form id="f" novalidate>
+      <div class="fld up-only"><input id="name" placeholder=" " autocomplete="name"><label for="name" data-i="name">Full name</label></div>
+      <div class="fld"><input id="email" type="email" placeholder=" " autocomplete="email"><label for="email" data-i="email">Email address</label></div>
+      <div class="fld"><input id="pw" type="password" placeholder=" " autocomplete="current-password"><label for="pw" data-i="pw">Password</label><button type="button" class="eye" id="eye" aria-label="Show password">Show</button></div>
+      <div class="up-only"><div class="meter"><i id="bar"></i></div><div class="hint" id="hint"></div>
+        <div class="fld"><input id="pw2" type="password" placeholder=" " autocomplete="new-password"><label for="pw2" data-i="pw2">Confirm password</label></div></div>
+      <div class="row in-only"><label><input type="checkbox" id="rem"> <span data-i="rem">Keep me signed in</span></label><a href="#" data-i="forgot">Forgot password?</a></div>
+      <button class="go" id="go" type="submit"><span class="sp"></span><span id="gl">Sign in</span></button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+  </div>
+  <p class="note" data-i="note">Independent citizen tool. It is not an official government portal, and answers are general information, not legal advice.</p>
+</main>
+
+<script>
+/* ---- connect to your backend: edit only this block ---- */
+const CFG={login:'/login',signup:'/signup',format:'json'}; // format: 'json' or 'form' (the other one is tried automatically if the server rejects it)
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={en:{tag:'Citizen assistant for the Right to Information Act, 2005',h1:'Ask your government. Get it in writing.',p:'Draft RTI applications in English, Hindi or Marathi, track the 30-day reply window, and prepare your appeal in one place.',tin:'Sign in',tup:'Create account',name:'Full name',email:'Email address',pw:'Password',pw2:'Confirm password',rem:'Keep me signed in',forgot:'Forgot password?',note:'Independent citizen tool. It is not an official government portal, and answers are general information, not legal advice.',t_in:'Welcome back',s_in:'Sign in to continue your applications.',t_up:'Create your account',s_up:'Free, and it takes under a minute.',b_in:'Sign in',b_up:'Create account'},
+hi:{tag:'सूचना का अधिकार अधिनियम, 2005 के लिए नागरिक सहायक',h1:'सरकार से पूछिए। लिखित में पाइए।',p:'हिंदी, मराठी या अंग्रेज़ी में आरटीआई आवेदन बनाइए, 30 दिन की समय-सीमा देखिए और अपील तैयार कीजिए।',tin:'साइन इन',tup:'खाता बनाएँ',name:'पूरा नाम',email:'ईमेल पता',pw:'पासवर्ड',pw2:'पासवर्ड दोहराएँ',rem:'साइन इन रखें',forgot:'पासवर्ड भूल गए?',note:'यह एक स्वतंत्र नागरिक उपकरण है, सरकारी पोर्टल नहीं। उत्तर सामान्य जानकारी हैं, कानूनी सलाह नहीं।',t_in:'वापस स्वागत है',s_in:'अपने आवेदन जारी रखने के लिए साइन इन करें।',t_up:'अपना खाता बनाएँ',s_up:'मुफ़्त, और एक मिनट से कम समय लगता है।',b_in:'साइन इन',b_up:'खाता बनाएँ'}};
+let L='en',M='in';
+function render(){const t=T[L];$$('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+ $('#ttl').textContent=t['t_'+M];$('#sub').textContent=t['s_'+M];$('#gl').textContent=t['b_'+M];
+ $('#lang').textContent=L==='en'?'हिं':'EN';$('#theme').textContent=document.documentElement.dataset.theme==='dark'?'Light':'Dark';
+ $('#pw').autocomplete=M==='in'?'current-password':'new-password'}
+function mode(m){M=m;$('#card').dataset.m=m;$('#tabs').dataset.m=m;
+ $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));clearMsg();render()}
+$$('.tabs button').forEach(b=>b.onclick=()=>mode(b.dataset.m));
+$('#lang').onclick=()=>{L=L==='en'?'hi':'en';document.documentElement.lang=L;render()};
+$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';render()};
+document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+$('#eye').onclick=()=>{const p=$('#pw'),s=p.type==='password';p.type=s?'text':'password';$('#eye').textContent=s?'Hide':'Show'};
+
+/* password strength */
+function score(v){let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^\w\s]/.test(v))s++;return Math.min(s,4)}
+$('#pw').addEventListener('input',()=>{if(M!=='up')return;const s=score($('#pw').value),c=['#c0262d','#e07b1a','#d1a400','#5aa02c','#138808'],w=['Too short','Weak','Fair','Good','Strong'];
+ $('#bar').style.width=($('#pw').value?(s+1)*20:0)+'%';$('#bar').style.background=c[s];$('#hint').textContent=$('#pw').value?w[s]+' · use 12+ characters with mixed case, numbers and symbols':''});
+
+/* messages */
+function msg(t,k){const m=$('#msg');m.textContent=t;m.className='msg show '+k}
+function clearMsg(){$('#msg').className='msg';$$('.fld').forEach(f=>f.classList.remove('bad'))}
+function bad(id,t){$('#'+id).closest('.fld').classList.add('bad');msg(t,'e');$('#card').classList.remove('shake');void $('#card').offsetWidth;$('#card').classList.add('shake');$('#'+id).focus();return false}
+function valid(){clearMsg();const e=$('#email').value.trim(),p=$('#pw').value;
+ if(M==='up'&&!$('#name').value.trim())return bad('name','Enter your full name.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return bad('email','Enter a valid email address, like name@example.com.');
+ if(!p)return bad('pw','Enter your password.');
+ if(M==='up'){if(p.length<8)return bad('pw','Use at least 8 characters.');if(p!==$('#pw2').value)return bad('pw2','The two passwords do not match.')}
+ return true}
+
+/* submit */
+function readError(status,text){
+ let d='';
+ try{
+  const j=JSON.parse(text);
+  d=j.detail||j.message||j.error||'';
+  if(Array.isArray(d))d=d.map(x=>x.msg||JSON.stringify(x)).join(' ');
+  else if(d&&typeof d==='object')d=JSON.stringify(d);
+ }catch(_){
+  d=text.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160);
+ }
+ return d||(status===401?'Incorrect email or password.':'Something went wrong (error '+status+').');
+}
+function post(url,data,fmt){
+ const json=fmt==='json';
+ return fetch(url,{
+  method:'POST',
+  credentials:'same-origin',
+  headers:{'Accept':'application/json','Content-Type':json?'application/json':'application/x-www-form-urlencoded'},
+  body:json?JSON.stringify(data):new URLSearchParams(data)
+ });
+}
+async function send(url,data){
+ let r=await post(url,data,CFG.format);
+ if(!r.ok&&[400,415,422].includes(r.status)){
+  const alt=await post(url,data,CFG.format==='json'?'form':'json');
+  if(alt.ok)r=alt;
+ }
+ const t=await r.text();
+ if(!r.ok)throw new Error(readError(r.status,t));
+ return t;
+}
+$('#f').onsubmit=async ev=>{
+ ev.preventDefault();
+ if(!valid())return;
+ const btn=$('#go');btn.disabled=true;
+ const data={email:$('#email').value.trim(),password:$('#pw').value};
+ if(M==='up'){data.name=$('#name').value.trim();data.confirm_password=$('#pw2').value}
+ try{
+  if(location.protocol==='file:'){await new Promise(r=>setTimeout(r,900))} // preview only
+  else await send(M==='in'?CFG.login:CFG.signup,data);
+  msg(M==='in'?'Signed in. Taking you to your dashboard…':'Account created. Taking you in…','o');
+  if(location.protocol!=='file:')document.cookie='rti_gate=1; path=/; max-age=2592000; SameSite=Lax';
+  let n=new URLSearchParams(location.search).get('next')||'/';
+  if(!n.startsWith('/')||n.startsWith('//'))n='/';
+  if(location.protocol!=='file:')setTimeout(()=>{location.href=n},700);
+ }catch(err){
+  msg(err.message==='Failed to fetch'?'Cannot reach the server. Check that it is running.':err.message,'e');
+  $('#card').classList.remove('shake');void $('#card').offsetWidth;$('#card').classList.add('shake');
+ }finally{btn.disabled=false}
+};
+
+/* wheel spokes */
+(()=>{let h='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180;h+=`<line x1="${50+8*Math.cos(a)}" y1="${50+8*Math.sin(a)}" x2="${50+43*Math.cos(a)}" y2="${50+43*Math.sin(a)}"/>`}$('#sp').innerHTML=h})();
+
+/* typing draft */
+const lines=['To,\nThe Public Information Officer,\nMunicipal Corporation\n\nSubject: Information under Section 6(1)\nof the RTI Act, 2005\n\n1. Status of road repair work sanctioned\n   for FY 2025-26, with dates and cost.\n2. Name of the contractor and work order.','To,\nThe Public Information Officer,\nDistrict Education Office\n\nSubject: Information under Section 6(1)\nof the RTI Act, 2005\n\n1. Number of teacher posts vacant in the\n   district as on 1 April 2026.\n2. Funds released and spent this year.'];
+let li=0,ci=0;const pre=$('#type');
+(function tick(){const s=lines[li];pre.innerHTML=s.slice(0,ci).replace(/</g,'&lt;')+'<span class="cur"></span>';
+ if(ci<s.length){ci++;setTimeout(tick,34)}else{setTimeout(()=>{ci=0;li=(li+1)%lines.length;tick()},2600)}})();
+
+/* neural network canvas */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=$('#net'),x=c.getContext('2d');let W,H,P=[];const col=['#f59a23','#ffffff','#43d17a'];
+ function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,Math.floor(W*H/14000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:col[Math.random()*3|0]}))}
+ size();addEventListener('resize',size);
+ (function d(){x.clearRect(0,0,W,H);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<P.length;i++){for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=a.x-b.x,dy=a.y-b.y,q=dx*dx+dy*dy;if(q<15000){x.strokeStyle=`rgba(143,176,255,${.5*(1-q/15000)})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+   x.fillStyle=P[i].c;x.beginPath();x.arc(P[i].x,P[i].y,2,0,7);x.fill()}
+  requestAnimationFrame(d)})()})();
+render();
+</script>
+</body>
+</html>

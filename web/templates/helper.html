@@ -1,0 +1,357 @@
+{% extends "base.html" %}
+
+{% block title %}Reply helper - RTI Sahayak{% endblock %}
+
+{% block nav %}
+<nav class="bg-surface docked full-width top-0 border-b border-outline-variant z-50 relative bg-white">
+<div class="flex justify-between items-center px-gutter w-full max-w-max-width mx-auto h-16">
+<div class="flex items-center gap-md">
+<a class="font-headline-md text-headline-md font-bold text-primary" href="/">RTI Sahayak</a>
+<div class="hidden md:flex gap-md ml-lg h-full items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/" data-i18n="nav.home">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/ask" data-i18n="nav.ask">Ask</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/draft" data-i18n="nav.draft">Draft application</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/browse" data-i18n="nav.browse">Browse the Act</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="/track"><span data-i18n="nav.track">Track</span></a>
+<a class="font-body-md text-body-md text-secondary font-bold border-b-2 border-secondary pb-1 h-full flex items-center pt-1 cursor-pointer transition-colors" href="/helper" data-i18n="nav.helper">Reply helper</a>
+{% include "partials/account_nav.html" %}
+</div>
+</div>
+<div class="flex items-center gap-md relative">
+<span class="font-caption text-caption text-on-surface-variant hidden lg:block" data-i18n="nav.tagline">Grounded in RTI Act, 2005</span>
+<button class="font-label-mono text-label-mono text-primary px-sm py-xs border border-outline-variant rounded hover:bg-surface-container-low transition-colors" id="lang-pill" type="button">English / हिंदी / मराठी</button>
+<span class="hidden absolute top-full right-0 mt-xs w-64 bg-white border border-outline-variant rounded p-sm font-caption text-caption text-on-surface-variant shadow-[0_4px_20px_rgba(18,33,46,0.08)] z-50" id="lang-note"></span>
+<button aria-label="Open menu" class="md:hidden text-primary" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<nav class="hidden flex-col md:hidden border-t border-outline-variant bg-white" id="mobile-nav-links">
+<a class="block px-gutter py-sm text-on-surface-variant" href="/" data-i18n="nav.home">Home</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/ask" data-i18n="nav.ask">Ask</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/draft" data-i18n="nav.draft">Draft application</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/browse" data-i18n="nav.browse">Browse the Act</a>
+<a class="block px-gutter py-sm text-on-surface-variant" href="/track"><span data-i18n="nav.track">Track</span></a>
+<a class="block px-gutter py-sm text-secondary font-bold" href="/helper" data-i18n="nav.helper">Reply helper</a>
+{% with mobile=true %}{% include "partials/account_nav.html" %}{% endwith %}
+</nav>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="flex-grow flex flex-col items-center px-gutter py-lg gap-md max-w-[920px] w-full mx-auto">
+<section class="w-full max-w-3xl mx-auto text-center space-y-sm">
+<h1 class="font-headline-lg text-headline-lg text-rti-text" data-i18n="helper.heading">RTI Reply Helper</h1>
+<p class="font-body-md text-body-md text-on-surface-variant" data-i18n="helper.subtext">Paste or upload a reply from a Public Information Officer. Get a plain-language summary, see whether it looks like a rejection or an incomplete answer, and review practical next steps cited to the RTI Act, 2005.</p>
+</section>
+
+<div class="w-full max-w-[760px] border border-warning bg-[#FDF6EC] rounded-sm p-sm flex items-start gap-xs">
+<span class="material-symbols-outlined text-[18px] text-warning shrink-0">info</span>
+<p class="font-caption text-caption text-on-surface-variant">General information only — not legal advice. Always read the official letter carefully and verify cited sections before filing an appeal.</p>
+</div>
+
+<!-- Input Card -->
+<div class="w-full max-w-[760px] bg-white border border-outline-variant rounded-card p-md space-y-md">
+<div class="flex flex-wrap justify-between items-center gap-sm border-b border-outline-variant pb-xs">
+<h2 class="font-label-mono text-label-mono text-on-surface-variant">Authority's reply</h2>
+<label class="inline-flex items-center gap-xs px-sm py-xs border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low font-caption text-caption text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Upload .txt or .pdf</span>
+<input accept=".txt,.md,.pdf" class="hidden" id="helper-file-input" type="file"/>
+</label>
+</div>
+<p class="hidden font-caption text-caption text-secondary" id="helper-file-label"></p>
+
+<div>
+<div class="flex justify-between items-center mb-xs">
+<label class="form-label-mono" for="helper-reply-text">Paste the reply text</label>
+<button aria-label="Voice input" aria-pressed="false" class="px-xs py-xs rounded border border-outline-variant text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors inline-flex items-center gap-xs font-caption text-caption" data-voice-status="helper-voice-status" data-voice-target="#helper-reply-text" title="Dictate text" type="button">
+<span class="material-symbols-outlined text-[16px]">mic</span>
+<span>Voice</span>
+</button>
+</div>
+<textarea class="form-input-flat resize-y" id="helper-reply-text" maxlength="15000" placeholder="Paste the PIO's reply letter, email, or rejection order here..." rows="7"></textarea>
+<p class="hidden font-caption text-caption text-on-surface-variant mt-xs" id="helper-voice-status"></p>
+</div>
+
+<div>
+<label class="form-label-mono" for="helper-original-request">Your original RTI request (optional — helps spot missing answers)</label>
+<textarea class="form-input-flat resize-y" id="helper-original-request" maxlength="2000" placeholder="Briefly describe what records you originally asked for..." rows="2"></textarea>
+</div>
+
+<div class="hidden font-caption text-caption text-[#93000a]" id="helper-error"></div>
+
+<div class="flex items-center justify-between gap-sm">
+<p class="font-caption text-caption text-on-surface-variant">Max file size: 5 MB (.pdf, .txt, .md)</p>
+<button class="amber-button font-label-mono text-label-mono px-lg py-sm rounded transition-colors inline-flex items-center gap-xs" id="helper-analyze-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">summarize</span>
+<span data-i18n="helper.analyze_button">Analyze reply</span>
+</button>
+</div>
+</div>
+
+<!-- Loading -->
+<div class="hidden text-center py-lg" id="helper-loading">
+<p class="font-label-mono text-label-mono text-on-surface-variant">Analyzing reply against the RTI Act, 2005...</p>
+</div>
+
+<!-- Results -->
+<div class="hidden w-full max-w-[760px] space-y-md" id="helper-result">
+<div class="bg-white border border-outline-variant rounded-card p-md paper-shadow space-y-md">
+<div class="flex flex-wrap items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full border font-label-mono text-label-mono" id="helper-badge"></span>
+<span class="hidden font-label-mono text-label-mono text-on-surface-variant" id="helper-provider"></span>
+</div>
+
+<div>
+<h3 class="font-label-mono text-label-mono text-on-surface-variant mb-xs">Summary</h3>
+<p class="font-body-md text-body-md leading-relaxed text-rti-text" data-i18n-skip="1" id="helper-summary"></p>
+<p class="font-caption text-caption text-on-surface-variant mt-xs italic" data-i18n-skip="1" id="helper-reason"></p>
+</div>
+
+<div class="hidden" id="helper-flags-wrap">
+<h3 class="font-label-mono text-label-mono text-[#93000a] mb-xs">Red flags to check</h3>
+<ul class="list-disc list-inside space-y-xs font-body-md text-body-md text-rti-text" data-i18n-skip="1" id="helper-flags"></ul>
+</div>
+
+<div>
+<h3 class="font-label-mono text-label-mono text-secondary mb-xs">Suggested next steps</h3>
+<ol class="list-decimal list-inside space-y-xs font-body-md text-body-md text-rti-text" data-i18n-skip="1" id="helper-steps"></ol>
+<div class="flex flex-wrap gap-sm mt-sm">
+<a class="px-sm py-xs border border-primary text-primary rounded font-caption text-caption hover:bg-surface-container-low transition-colors" href="/track">Open Track &amp; First Appeal Draft</a>
+<a class="px-sm py-xs border border-outline-variant text-on-surface-variant rounded font-caption text-caption hover:bg-surface-container-low transition-colors" href="/ask">Ask follow-up questions</a>
+</div>
+</div>
+
+<div class="hidden" id="helper-sections-wrap">
+<h3 class="font-label-mono text-label-mono text-on-surface-variant mb-xs">Relevant sections</h3>
+<div class="flex flex-wrap gap-xs" id="helper-sections"></div>
+</div>
+
+<ul class="hidden list-disc list-inside font-caption text-caption text-warning space-y-xs" id="helper-warnings"></ul>
+
+<p class="font-caption text-caption text-outline italic pt-xs border-t border-outline-variant" data-i18n-skip="1" id="helper-disclaimer"></p>
+</div>
+
+<div class="space-y-xs" id="helper-sources"></div>
+</div>
+</main>
+<footer class="bg-surface-container-low w-full bottom-0 border-t border-outline-variant flat no shadows mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-max-width mx-auto px-gutter py-lg gap-md">
+<p class="font-caption text-caption text-on-surface-variant max-w-2xl">© {{ current_year }} RTI Sahayak. This AI assistant is an educational tool and does not constitute legal advice. All responses should be verified against the official Right to Information Act, 2005.</p>
+<nav class="flex gap-6 items-center">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-caption text-caption opacity-80 hover:opacity-100" href="/legal">Legal Disclaimer</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-caption text-caption opacity-80 hover:opacity-100" href="/privacy">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-caption text-caption opacity-80 hover:opacity-100" href="/terms">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-caption text-caption opacity-80 hover:opacity-100" href="/support">Contact Support</a>
+</nav>
+</div>
+</footer>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var langPill = document.getElementById('lang-pill');
+  var langNote = document.getElementById('lang-note');
+  if (langPill && langNote) {
+    langPill.addEventListener('click', function () { langNote.classList.toggle('hidden'); });
+  }
+  var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  var mobileNavLinks = document.getElementById('mobile-nav-links');
+  if (mobileMenuBtn && mobileNavLinks) {
+    mobileMenuBtn.addEventListener('click', function () {
+      mobileNavLinks.classList.toggle('hidden');
+      mobileNavLinks.classList.toggle('flex');
+    });
+  }
+
+  var fileInput = document.getElementById('helper-file-input');
+  var fileLabel = document.getElementById('helper-file-label');
+  var replyText = document.getElementById('helper-reply-text');
+  var origInput = document.getElementById('helper-original-request');
+  var analyzeBtn = document.getElementById('helper-analyze-btn');
+  var errorEl = document.getElementById('helper-error');
+  var loadingEl = document.getElementById('helper-loading');
+  var resultEl = document.getElementById('helper-result');
+
+  var selectedFile = null;
+
+  var BADGE_STYLE = {
+    complete: 'border-[#1E7A5A] text-[#1E7A5A] bg-[#F7F4EE]',
+    partial: 'border-warning text-warning bg-[#FDF6EC]',
+    incomplete: 'border-warning text-warning bg-[#FDF6EC]',
+    rejection: 'border-[#93000a] text-[#93000a] bg-[#FDECEA]',
+    transfer: 'border-secondary text-secondary bg-[#F2F7F6]',
+    unclear: 'border-outline-variant text-on-surface-variant bg-[#F7F4EE]',
+  };
+
+  fileInput.addEventListener('change', function () {
+    selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+    if (selectedFile) {
+      fileLabel.textContent = 'Selected file: ' + selectedFile.name + ' (' + Math.max(1, Math.round(selectedFile.size / 1024)) + ' KB). Click "Analyze reply" to upload and analyze it.';
+      fileLabel.classList.remove('hidden');
+    } else {
+      fileLabel.classList.add('hidden');
+    }
+  });
+
+  replyText.addEventListener('input', function () {
+    if (selectedFile && replyText.value.trim().length > 0) {
+      selectedFile = null;
+      fileInput.value = '';
+      fileLabel.classList.add('hidden');
+    }
+  });
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove('hidden');
+  }
+
+  function renderResult(data) {
+    var badge = document.getElementById('helper-badge');
+    badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-full border font-label-mono text-label-mono ' + (BADGE_STYLE[data.classification] || BADGE_STYLE.unclear);
+    badge.textContent = data.classification_label || data.classification;
+
+    var prov = document.getElementById('helper-provider');
+    if (data.meta && data.meta.provider) {
+      prov.textContent = 'Served by ' + data.meta.provider;
+      prov.classList.remove('hidden');
+    } else {
+      prov.classList.add('hidden');
+    }
+
+    document.getElementById('helper-summary').textContent = data.summary || '';
+    document.getElementById('helper-reason').textContent = data.classification_reason || '';
+
+    var flagsWrap = document.getElementById('helper-flags-wrap');
+    var flagsEl = document.getElementById('helper-flags');
+    flagsEl.innerHTML = '';
+    if (data.red_flags && data.red_flags.length) {
+      data.red_flags.forEach(function (f) {
+        var li = document.createElement('li');
+        li.textContent = f;
+        flagsEl.appendChild(li);
+      });
+      flagsWrap.classList.remove('hidden');
+    } else {
+      flagsWrap.classList.add('hidden');
+    }
+
+    var stepsEl = document.getElementById('helper-steps');
+    stepsEl.innerHTML = '';
+    (data.next_steps || []).forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      stepsEl.appendChild(li);
+    });
+
+    var secWrap = document.getElementById('helper-sections-wrap');
+    var secEl = document.getElementById('helper-sections');
+    secEl.innerHTML = '';
+    if (data.cited_sections && data.cited_sections.length) {
+      data.cited_sections.forEach(function (s) {
+        var chip = document.createElement('span');
+        chip.className = 'cite';
+        chip.textContent = s;
+        secEl.appendChild(chip);
+      });
+      secWrap.classList.remove('hidden');
+    } else {
+      secWrap.classList.add('hidden');
+    }
+
+    var warnEl = document.getElementById('helper-warnings');
+    warnEl.innerHTML = '';
+    if (data.warnings && data.warnings.length) {
+      data.warnings.forEach(function (w) {
+        var li = document.createElement('li');
+        li.textContent = w;
+        warnEl.appendChild(li);
+      });
+      warnEl.classList.remove('hidden');
+    } else {
+      warnEl.classList.add('hidden');
+    }
+
+    document.getElementById('helper-disclaimer').textContent = data.disclaimer || '';
+
+    var sourcesEl = document.getElementById('helper-sources');
+    sourcesEl.innerHTML = '';
+    (data.chunks || []).forEach(function (chunk) {
+      var card = document.createElement('div');
+      card.className = 'bg-white border border-outline-variant rounded-sm p-sm';
+      var meta = document.createElement('p');
+      meta.className = 'font-label-mono text-label-mono text-secondary';
+      meta.textContent = chunk.section + ' · p.' + chunk.page + ' · distance ' + chunk.distance.toFixed(3);
+      var snippet = document.createElement('p');
+      snippet.className = 'font-caption text-caption text-on-surface-variant mt-xs';
+      var act = window.RTISahayakI18n ? window.RTISahayakI18n.actText(chunk) : { text: chunk.text, translated: false };
+      snippet.textContent = act.text.length > 220 ? act.text.slice(0, 220) + '...' : act.text;
+      card.appendChild(meta);
+      card.appendChild(snippet);
+      sourcesEl.appendChild(card);
+    });
+
+    resultEl.classList.remove('hidden');
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  analyzeBtn.addEventListener('click', function () {
+    errorEl.classList.add('hidden');
+    var lang = window.RTISahayakI18n ? window.RTISahayakI18n.getLanguage() : 'en';
+    var reqPromise;
+
+    if (selectedFile) {
+      var fd = new FormData();
+      fd.append('file', selectedFile);
+      fd.append('original_request', origInput.value.trim());
+      fd.append('language', lang);
+      reqPromise = fetch('/api/helper/upload', { method: 'POST', body: fd });
+    } else {
+      var text = replyText.value.trim();
+      if (text.length < 10) {
+        showError('Please paste at least 10 characters of the authority\'s reply or upload a .txt / .pdf file.');
+        return;
+      }
+      reqPromise = fetch('/api/helper/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reply_text: text,
+          original_request: origInput.value.trim(),
+          language: lang,
+        }),
+      });
+    }
+
+    analyzeBtn.disabled = true;
+    resultEl.classList.add('hidden');
+    loadingEl.classList.remove('hidden');
+
+    reqPromise
+      .then(function (response) {
+        return response.json().then(function (body) {
+          if (!response.ok) {
+            var msg = body.error || (Array.isArray(body.detail) ? body.detail.map(function (d) { return d.msg; }).join(', ') : body.detail) || ('Request failed (' + response.status + ')');
+            throw new Error(msg);
+          }
+          return body;
+        });
+      })
+      .then(function (data) {
+        loadingEl.classList.add('hidden');
+        renderResult(data);
+      })
+      .catch(function (err) {
+        loadingEl.classList.add('hidden');
+        showError(err.message);
+      })
+      .finally(function () {
+        analyzeBtn.disabled = false;
+      });
+  });
+})();
+</script>
+{% endblock %}
